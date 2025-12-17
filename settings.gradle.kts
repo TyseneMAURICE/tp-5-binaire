@@ -1,0 +1,1 @@
+rootProject.name = "Tp5_VersionBinaire"
