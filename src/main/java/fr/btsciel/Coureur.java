@@ -2,7 +2,7 @@ package fr.btsciel;
 
 import java.time.LocalTime;
 
-public class Coureur extends Personne {
+public class Coureur extends Personne  {
     private Categorie categorie;
     LocalTime temps;
 

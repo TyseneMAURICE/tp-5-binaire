@@ -9,29 +9,42 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 public class GestionCoureur {
-    ArrayList<Coureur> coureurs = new ArrayList();
+    private static final ArrayList<Coureur> coureurs = new ArrayList<>();
     ObjectOutputStream oos;
-    Path fichier = Paths.get("course.bin");
     ObjectInputStream ois;
+    private static final Path fichier = Paths.get("course.bin");
+
+
+    public static ArrayList<Coureur> getCoureurs() {
+        return coureurs;
+    }
 
     public GestionCoureur() throws IOException, ClassNotFoundException {
         lectureFichier();
     }
 
     private void lectureFichier() throws IOException, ClassNotFoundException {
-
-        ois = new ObjectInputStream(Files.newInputStream(fichier));
-        while (ois.available() > 0) { //tant qu'il y a les informations disponibles on continue
-            String line = ois.readLine();
-            if (line != null) {
-                String[] s = line.split(",");
-                if (s.length == 5) {
-                    Coureur coureur = new Coureur(s[1].trim().toUpperCase(), s[2].trim(), Genre.valueOf(s[0].trim()), Categorie.valueOf(s[3].trim()), LocalTime.ofSecondOfDay(Integer.parseInt(s[4].trim())));
-                    coureurs.add(coureur);
-                }
+            if (!Files.exists(fichier)) {
+                System.out.println("Fichier introuvable");
+                return;
             }
-        }
-        ois.close();
+
+            try (ObjectInputStream ois = new ObjectInputStream(Files.newInputStream(fichier))) {
+                coureurs.clear();
+                coureurs.addAll((ArrayList<Coureur>) ois.readObject());
+            } catch (IOException | ClassNotFoundException e) {
+                System.out.println("Impossible de lire le fichier");
+            }
+
+
+//        ObjectInputStream ois = new ObjectInputStream(Files.newInputStream(fichier));
+//        if (Files.exists(fichier)) {
+//            do {
+//                Coureur coureur = (Coureur) ois.readObject();
+//                coureurs.add(coureur);
+//                initCoureurs.add(coureur);
+//            } while (true);
+//        }
     }
 
     public void triDuPrenom() {
@@ -56,13 +69,7 @@ public class GestionCoureur {
     }
 
 
-    /**
-     * @param nom le nom du coureur ajouté
-     * @param prenom le prénom du coureur ajouté
-     * @param genre le genre du coureur ajouté
-     * @param categorie la categorie du coureur ajouté
-     * @param lt le temps (en secondes) du coureur ajouté
-     */
+
     public void ajoutCoureur(String nom, String prenom, int genre, int categorie, int lt) {
         Genre genre1 = Genre.values()[genre];
         Categorie categorie1 = Categorie.values()[categorie];
@@ -80,11 +87,6 @@ public class GestionCoureur {
     }
 
 
-    /**
-     * @param indiceCoureur represente le numero du coureur (sa position dans le fichier)
-     * @return un booléen true = coureur supprimé, false = saisie du numéro incorrect
-     * @throws IOException
-     */
     public boolean supprimerCoureur(int indiceCoureur) throws IOException {
 
         int CoureurSupprimer = indiceCoureur - 1;
@@ -96,15 +98,7 @@ public class GestionCoureur {
     }
 
 
-    /**
-     * @param num represente le numero du coureur a modifié
-     * @param parametreModifier represente le choix de la modification a apporter au coureur
-     * @param nouveauGenre represente le nouveau genre du coureur après modification
-     * @param nouveauNom represente le nouveau nom du coureur après modification
-     * @param nouveauPrenom represente le nouveau prénom du coureur après modification
-     * @param nouvelleCategorie represente la nouvelle categorie du coureur après modification
-     * @param nouveauTemps represente le nouveau temps du coureur après modification
-     */
+
     public boolean modifierCoureur(int num,int parametreModifier,int nouveauGenre,String nouveauNom, String nouveauPrenom, int nouvelleCategorie, int nouveauTemps) {
         int index = num - 1;
 

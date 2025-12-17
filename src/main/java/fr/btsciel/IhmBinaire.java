@@ -4,12 +4,14 @@ package fr.btsciel;
 import fr.btsciel.clavier.In;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.time.LocalTime;
+import java.util.ArrayList;
 
 public class IhmBinaire {
     public static void main(String[] args) {
         try {
-
             GestionCoureur gestionCoureur = new GestionCoureur();
             boolean continuer = true;
             boolean flag;
@@ -67,6 +69,7 @@ public class IhmBinaire {
                         flag = true;
                         break;
                     case 8:
+
                         System.out.println("Entrez le nom du coureur que vous voulez ajouté :");
                         String nom = In.readString();
 
@@ -95,8 +98,8 @@ public class IhmBinaire {
 
                     case 9:
                         //affiche la liste des coureurs
-                        for (int i = 0; i < gestionCoureur.coureurs.size(); i++) {
-                            Coureur c = gestionCoureur.coureurs.get(i);
+                        for (int i = 0; i < GestionCoureur.getCoureurs().size(); i++) {
+                            Coureur c = GestionCoureur.getCoureurs().get(i);
                             System.out.println((i + 1) + " - "
                                     + c.getNom() + " "
                                     + c.getPrenom() + " "
@@ -116,8 +119,8 @@ public class IhmBinaire {
 
                     case 10:
                         //affiche la liste des coureurs
-                        for (int i = 0; i < gestionCoureur.coureurs.size(); i++) {
-                            Coureur c = gestionCoureur.coureurs.get(i);
+                        for (int i = 0; i < GestionCoureur.getCoureurs().size(); i++) {
+                            Coureur c = GestionCoureur.getCoureurs().get(i);
                             System.out.println((i + 1) + " - "
                                     + c.getNom() + " "
                                     + c.getPrenom() + " "
@@ -133,8 +136,8 @@ public class IhmBinaire {
                         String nouveauPrenom = "";
                         int nouveauTemps = 0;
                         int index = num - 1;
-                        if (index >= 0 && index < gestionCoureur.coureurs.size()) {
-                            Coureur c = gestionCoureur.coureurs.get(index);
+                        if (index >= 0 && index < GestionCoureur.getCoureurs().size()) {
+                            Coureur c = GestionCoureur.getCoureurs().get(index);
                             System.out.println("Le coureur à modifier est : "
                                     + c.getGenre() + " "
                                     + c.getNom() + " "
@@ -204,8 +207,8 @@ public class IhmBinaire {
                 }
 
                 if (flag) {
-                    for (int i = 0; i < gestionCoureur.coureurs.size(); i++) {
-                        Coureur c = gestionCoureur.coureurs.get(i);
+                    for (int i = 0; i < GestionCoureur.getCoureurs().size(); i++) {
+                        Coureur c = GestionCoureur.getCoureurs().get(i);
                         System.out.println((i + 1) + " - "
                                 + c.getNom() + " "
                                 + c.getPrenom() + " "
